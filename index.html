@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ศูนย์ติดตามผลการแข่งขัน สีเหลือง</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="container topbar-inner">
+          <div class="brand-block">
+            <div class="brand-icon">🏆</div>
+            <div>
+              <div class="brand-badge">YELLOW TEAM TRACKER</div>
+              <h1>ศูนย์ติดตามผลการแข่งขัน สีเหลือง 💛</h1>
+            </div>
+          </div>
+
+          <div id="loginStatus" class="login-status"></div>
+        </div>
+      </header>
+
+      <main class="container main-panel">
+        <section id="overviewCards" class="stats-grid"></section>
+
+        <section class="toolbar card">
+          <div class="toolbar-header">
+            <div class="toolbar-title">⚙️ ตัวกรองการแข่งขัน</div>
+            <button id="resetFiltersBtn" class="secondary-btn hidden">ล้างตัวกรองทั้งหมด</button>
+          </div>
+
+          <div class="filters-grid">
+            <div class="field-group">
+              <label>🏀 ชนิดกีฬา</label>
+              <select id="sportFilter"></select>
+            </div>
+
+            <div class="field-group">
+              <label>📅 วันที่แข่งขัน</label>
+              <select id="dateFilter"></select>
+            </div>
+
+            <div class="field-group">
+              <label>⏳ สถานะการแข่งขัน</label>
+              <div id="statusFilter" class="status-filter-buttons"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="matches-panel card">
+          <div class="panel-header">
+            <h2>รายการแข่งขัน <span id="matchCountLabel"></span></h2>
+            <span id="sessionBadge" class="session-badge">กรุณาเข้าสู่ระบบแอดมินเพื่อกรอกคะแนน</span>
+          </div>
+
+          <div id="matchList" class="match-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="loginModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="brand-icon small">🔒</div>
+          <div>
+            <h3>เข้าสู่ระบบแอดมิน</h3>
+            <p>กรอกเลขประจำตัวและรหัสผ่านเพื่อแก้ไขคะแนน</p>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <div id="loginError" class="error-box hidden"></div>
+
+          <div class="field-group">
+            <label>เลขประจำตัวแอดมิน (Username)</label>
+            <input id="loginUsername" type="text" placeholder="เช่น 10234" required />
+          </div>
+
+          <div class="field-group">
+            <label>รหัสผ่าน (Password)</label>
+            <input id="loginPassword" type="password" placeholder="000ตามด้วยเลขประจำตัว" required />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="ghost-btn" id="cancelLoginBtn">ยกเลิก</button>
+            <button type="submit" class="primary-btn">เข้าสู่ระบบ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="scoreModal" class="modal hidden">
+      <div class="modal-card score-card">
+        <div class="modal-header score-header">
+          <h3>🏆 บันทึกผลการแข่งขัน</h3>
+          <p id="scoreHeaderText"></p>
+        </div>
+
+        <div class="score-editor">
+          <div class="score-side">
+            <p id="teamOneLabel" class="team-label"></p>
+            <input id="score1Input" type="number" min="0" placeholder="0" />
+          </div>
+
+          <div class="score-divider">-</div>
+
+          <div class="score-side">
+            <p id="teamTwoLabel" class="team-label"></p>
+            <input id="score2Input" type="number" min="0" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="info-note">
+          💡 หมายเหตุ: หากกรอกคะแนนเป็น <strong>0 - 0</strong> ระบบจะปรับสถานะแมตช์เป็น <strong>"รอยืนยันผล"</strong>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelScoreBtn">ยกเลิก</button>
+          <button type="button" id="saveScoreBtn" class="primary-btn">อัปเดตผลแข่งขัน</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
